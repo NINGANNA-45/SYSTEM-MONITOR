@@ -1,4 +1,4 @@
-"""Automated tests for the Server Monitoring System backend and alert logic."""
+"""Automated tests for the System Monitoring System backend and alert logic."""
 
 import os
 import sys
@@ -27,7 +27,7 @@ def test_dashboard_page_loads(client):
     """Verify the root route serves the HTML dashboard."""
     response = client.get("/")
     assert response.status_code == 200
-    assert b"Server Monitoring Dashboard" in response.data
+    assert b"System Monitoring Dashboard" in response.data
 
 
 def test_health_endpoint(client):
@@ -38,7 +38,7 @@ def test_health_endpoint(client):
     data = response.get_json()
     assert isinstance(data, dict)
     assert data["status"] == "healthy"
-    assert data["service"] == "server-monitoring-backend"
+    assert data["service"] == "system-monitoring-backend"
     assert "timestamp" in data
 
 

@@ -1,4 +1,4 @@
-"""Flask web server providing system monitoring APIs and dashboard UI."""
+"""Flask web application providing system monitoring APIs and dashboard UI."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def create_app() -> Flask:
             jsonify(
                 {
                     "status": "healthy",
-                    "service": "server-monitoring-backend",
+                    "service": "system-monitoring-backend",
                     "timestamp": datetime.now(tz=timezone.utc).isoformat(),
                 }
             ),
@@ -42,7 +42,7 @@ def create_app() -> Flask:
 
     @app.route("/api/metrics", methods=["GET"])
     def metrics():
-        """Return real-time server performance and system metrics."""
+        """Return real-time system performance and OS metrics."""
         try:
             data = get_system_metrics()
             return jsonify(data), 200
@@ -93,8 +93,8 @@ def create_app() -> Flask:
 
     @app.errorhandler(500)
     def internal_error(error):
-        """Return clean JSON error for unhandled server errors."""
-        return jsonify({"error": "Internal server error", "details": str(error)}), 500
+        """Return clean JSON error for unhandled internal errors."""
+        return jsonify({"error": "Internal application error", "details": str(error)}), 500
 
     return app
 

@@ -47,7 +47,7 @@ def _format_uptime(seconds: int) -> str:
 
 
 def get_system_metrics() -> dict[str, Any]:
-    """Collect real-time server metrics using psutil and platform utilities."""
+    """Collect real-time system metrics using psutil and platform utilities."""
     # Sample CPU usage over a short interval so the first request returns an accurate value
     cpu_percent = round(psutil.cpu_percent(interval=0.2), 1)
     cpu_cores_logical = psutil.cpu_count(logical=True) or 1

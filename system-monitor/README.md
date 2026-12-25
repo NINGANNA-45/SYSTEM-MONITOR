@@ -1,20 +1,20 @@
-# Simple Server Monitoring System – DevOps Demo
+# Simple System Monitoring System – DevOps Demo
 
-A beginner-friendly, real-time **Server Monitoring System** built with Python, Flask, `psutil`, HTML/CSS/JavaScript, Chart.js, Docker, Docker Compose, and GitHub Actions. Designed for demonstrating core DevOps and full-stack monitoring concepts in a B.Tech CSE project or presentation.
+A beginner-friendly, real-time **System Monitoring System** built with Python, Flask, `psutil`, HTML/CSS/JavaScript, Chart.js, Docker, Docker Compose, and GitHub Actions. Designed for demonstrating core DevOps and full-stack monitoring concepts in a B.Tech CSE project or presentation.
 
 ---
 
 ## 1. Project Overview
 
-The **Server Monitoring Dashboard** continuously reads live hardware and operating system metrics from the server running the backend, exposes them through clean REST APIs, checks them against threshold rules to raise alerts, and displays everything in a real-time web dashboard that auto-refreshes every **4 seconds**.
+The **System Monitoring Dashboard** continuously reads live hardware and operating system metrics from the system running the backend, exposes them through clean REST APIs, checks them against threshold rules to raise alerts, and displays everything in a real-time web dashboard that auto-refreshes every **4 seconds**.
 
 ### Monitored Metrics
-- **Server Status:** Online / Offline indicator
+- **System Status:** Online / Offline indicator
 - **CPU Usage:** Utilization percentage, progress bar, logical/physical core count, and live history chart
 - **Memory (RAM) Usage:** Used vs. total GB, percentage, progress bar, and live history chart
 - **Disk Usage:** Used vs. total GB, percentage, and progress bar
 - **Network Statistics:** Cumulative upload/download MB and live transfer rate (KB/s)
-- **Server Uptime:** Formatted system uptime since last boot
+- **System Uptime:** Formatted system uptime since last boot
 - **System Information:** Hostname, OS, CPU architecture, and Python version
 - **Threshold Alerts:**
   - CPU usage `> 80%` → **Warning**
@@ -71,7 +71,7 @@ The **Server Monitoring Dashboard** continuously reads live hardware and operati
 ## 4. Project Folder Structure
 
 ```text
-server-monitor/
+system-monitor/
 │
 ├── backend/
 │   ├── app.py               # Flask app, static file serving, and API routes
@@ -112,7 +112,7 @@ server-monitor/
 Running directly on Windows lets `psutil` read your **actual Windows laptop/PC metrics**:
 
 ```cmd
-cd server-monitor
+cd system-monitor
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r backend\requirements.txt
@@ -135,7 +135,7 @@ Docker packages the Python runtime, Flask, `psutil`, and frontend assets into an
 
 Start the application using Docker Compose:
 ```cmd
-cd server-monitor
+cd system-monitor
 docker compose up --build
 ```
 
@@ -165,7 +165,7 @@ Checks whether the Flask backend is running.
 **Example Response (`200 OK`):**
 ```json
 {
-  "service": "server-monitoring-backend",
+  "service": "system-monitoring-backend",
   "status": "healthy",
   "timestamp": "2026-12-03T14:30:00+00:00"
 }
@@ -233,7 +233,7 @@ After running the application locally or with Docker, capture screenshots for yo
 ## 11. Limitations and Possible Future Improvements
 
 ### Current Limitations
-- Monitors a single local machine/container at a time (no multi-server agent aggregation).
+- Monitors a single local machine/container at a time (no multi-system agent aggregation).
 - Stores chart history only in browser memory (history resets when the page reloads).
 - Inside Docker, `psutil` reports container/VM metrics rather than the full host OS on Windows/macOS.
 

@@ -1,4 +1,4 @@
-name: Server Monitor CI
+name: System Monitor CI
 
 on:
   push:

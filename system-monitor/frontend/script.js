@@ -89,8 +89,8 @@ function setProgressBar(elementId, percent, warningThreshold, criticalThreshold)
     }
 }
 
-function setServerStatus(isOnline) {
-    const badge = document.getElementById("server-status");
+function setSystemStatus(isOnline) {
+    const badge = document.getElementById("system-status");
     const statusText = document.getElementById("status-text");
 
     if (isOnline) {
@@ -195,10 +195,10 @@ function renderAlerts(alertsPayload) {
 }
 
 function renderOfflineState() {
-    setServerStatus(false);
+    setSystemStatus(false);
     const container = document.getElementById("alerts-container");
     container.innerHTML =
-        '<div class="alert-item alert-critical"><span>Unable to reach monitoring backend (/api/metrics). Check if the Flask server is running.</span><span class="alert-badge">offline</span></div>';
+        '<div class="alert-item alert-critical"><span>Unable to reach monitoring backend (/api/metrics). Check if the Flask service is running.</span><span class="alert-badge">offline</span></div>';
 }
 
 async function refreshDashboard() {
@@ -215,7 +215,7 @@ async function refreshDashboard() {
         const metricsData = await metricsRes.json();
         const alertsData = await alertsRes.json();
 
-        setServerStatus(true);
+        setSystemStatus(true);
         renderMetrics(metricsData);
         renderAlerts(alertsData);
     } catch (error) {

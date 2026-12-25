@@ -19,5 +19,5 @@ COPY frontend/ ./frontend/
 # Expose Flask's default port
 EXPOSE 5000
 
-# Start the Flask monitoring server
+# Start the Flask monitoring application
 CMD ["python", "backend/app.py"]

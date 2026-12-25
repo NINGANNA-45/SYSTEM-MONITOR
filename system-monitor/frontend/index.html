@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Server Monitoring Dashboard</title>
+    <title>System Monitoring Dashboard</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -11,11 +11,11 @@
     <header class="topbar">
         <div class="container topbar-content">
             <div class="brand">
-                <h1>Server Monitoring Dashboard</h1>
+                <h1>System Monitoring Dashboard</h1>
                 <p class="subtitle">Real-time system health &amp; performance monitor</p>
             </div>
             <div class="header-controls">
-                <div id="server-status" class="status-badge status-offline" role="status" aria-live="polite">
+                <div id="system-status" class="status-badge status-offline" role="status" aria-live="polite">
                     <span class="status-dot"></span>
                     <span id="status-text">Checking...</span>
                 </div>
@@ -53,14 +53,14 @@
                     <span id="sys-python" class="sys-value">--</span>
                 </div>
                 <div class="sys-item">
-                    <span class="sys-label">Server Uptime</span>
+                    <span class="sys-label">System Uptime</span>
                     <span id="sys-uptime" class="sys-value uptime-value">--</span>
                 </div>
             </div>
         </section>
 
         <!-- Primary Metric Cards -->
-        <section class="metrics-grid" aria-label="Server Metrics">
+        <section class="metrics-grid" aria-label="System Metrics">
             <article class="card">
                 <div class="card-header">
                     <h2>CPU Usage</h2>
@@ -157,7 +157,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Simple Server Monitoring System &bull; Built with Python, Flask, psutil &amp; Chart.js</p>
+            <p>Simple System Monitoring System &bull; Built with Python, Flask, psutil &amp; Chart.js</p>
         </div>
     </footer>
 
