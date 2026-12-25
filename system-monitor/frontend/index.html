@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-content">
+            <div class="brand">
+                <h1>Server Monitoring Dashboard</h1>
+                <p class="subtitle">Real-time system health &amp; performance monitor</p>
+            </div>
+            <div class="header-controls">
+                <div id="server-status" class="status-badge status-offline" role="status" aria-live="polite">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Checking...</span>
+                </div>
+                <div class="meta-info">
+                    <span id="last-updated">Last updated: --</span>
+                    <span class="refresh-note">Auto-refresh: 4s</span>
+                </div>
+                <button id="refresh-btn" class="btn-refresh" type="button">Refresh Now</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- System Information & Uptime Bar -->
+        <section class="panel system-info-panel" aria-label="System Information">
+            <div class="system-grid">
+                <div class="sys-item">
+                    <span class="sys-label">Hostname</span>
+                    <span id="sys-hostname" class="sys-value">--</span>
+                </div>
+                <div class="sys-item">
+                    <span class="sys-label">Operating System</span>
+                    <span id="sys-os" class="sys-value">--</span>
+                </div>
+                <div class="sys-item">
+                    <span class="sys-label">Architecture</span>
+                    <span id="sys-arch" class="sys-value">--</span>
+                </div>
+                <div class="sys-item">
+                    <span class="sys-label">CPU Cores</span>
+                    <span id="sys-cores" class="sys-value">--</span>
+                </div>
+                <div class="sys-item">
+                    <span class="sys-label">Python Version</span>
+                    <span id="sys-python" class="sys-value">--</span>
+                </div>
+                <div class="sys-item">
+                    <span class="sys-label">Server Uptime</span>
+                    <span id="sys-uptime" class="sys-value uptime-value">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Primary Metric Cards -->
+        <section class="metrics-grid" aria-label="Server Metrics">
+            <article class="card">
+                <div class="card-header">
+                    <h2>CPU Usage</h2>
+                    <span id="cpu-percent" class="metric-percent">--%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="cpu-bar" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="cpu-detail" class="card-detail">Waiting for metrics...</p>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <h2>Memory Usage</h2>
+                    <span id="mem-percent" class="metric-percent">--%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="mem-bar" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="mem-detail" class="card-detail">Waiting for metrics...</p>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <h2>Disk Usage</h2>
+                    <span id="disk-percent" class="metric-percent">--%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="disk-bar" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="disk-detail" class="card-detail">Waiting for metrics...</p>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <h2>Network Statistics</h2>
+                    <span class="network-tag">I/O Counters</span>
+                </div>
+                <div class="network-rows">
+                    <div class="net-row">
+                        <span class="net-label">Upload (Sent)</span>
+                        <span id="net-upload" class="net-value">-- MB</span>
+                    </div>
+                    <div class="net-row">
+                        <span class="net-label">Download (Recv)</span>
+                        <span id="net-download" class="net-value">-- MB</span>
+                    </div>
+                    <div class="net-row">
+                        <span class="net-label">Current Rate</span>
+                        <span id="net-rate" class="net-value">-- KB/s up / -- KB/s down</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid" aria-label="Resource Usage Charts">
+            <article class="panel chart-panel">
+                <div class="panel-header">
+                    <h2>CPU Usage History (%)</h2>
+                    <span class="panel-hint">Last 20 samples</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel chart-panel">
+                <div class="panel-header">
+                    <h2>Memory Usage History (%)</h2>
+                    <span class="panel-hint">Last 20 samples</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="memoryChart"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <!-- Alerts Section -->
+        <section class="panel alerts-panel" aria-label="System Alerts">
+            <div class="panel-header">
+                <h2>System Alerts</h2>
+                <div class="threshold-legend">
+                    <span class="legend-item">CPU &gt; 80% (Warning)</span>
+                    <span class="legend-item">Memory &gt; 85% (Warning)</span>
+                    <span class="legend-item">Disk &gt; 90% (Critical)</span>
+                </div>
+            </div>
+            <div id="alerts-container" class="alerts-list">
+                <div class="alert-empty">Checking system thresholds...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Simple Server Monitoring System &bull; Built with Python, Flask, psutil &amp; Chart.js</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
